@@ -1,0 +1,1137 @@
+<title>Parrainage Noël</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Concept : nuit de Bethléem. Une étoile dorée en 3D, des cartes en verre qui s'inclinent,
+   une invitation qui se retourne pour montrer le code QR. Un seul accent (or) sur fond nuit. */
+:root{
+  --night:#0a1030; --night2:#141c4d; --ink:#eef2ff; --mute:#a7b2e3;
+  --gold:#f4c95d; --gold2:#d79b2f; --line:rgba(255,255,255,.15); --glass:rgba(255,255,255,.07);
+  --ok:#6fdcae; --warn:#ffb86b; --bad:#ff9a9a;
+  --f-display:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;
+  --f-body:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background-color:var(--night);color:var(--ink);font:400 16px/1.55 var(--f-body);
+  background-image:radial-gradient(1100px 560px at 75% -8%,rgba(74,96,214,.38),transparent 62%),radial-gradient(760px 480px at -5% 22%,rgba(150,60,130,.22),transparent 60%),linear-gradient(180deg,var(--night),#070b22);
+  background-attachment:fixed;
+  padding-block:18px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.3rem,7.5vw,4.2rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.55rem,4.4vw,2.2rem);font-weight:700;letter-spacing:-.01em;margin-bottom:18px}
+h3{font-size:1.25rem;font-weight:700}
+p{margin:0}
+a{color:var(--gold)}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.muted{color:var(--mute)}
+section{margin-top:56px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 4px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 1rem var(--f-display)}
+.brand .dot{width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px 3px rgba(244,201,93,.65)}
+
+/* boutons et champs */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid transparent;
+  background:linear-gradient(180deg,var(--gold),var(--gold2));color:#2a1a00;font:600 15px var(--f-body);cursor:pointer;text-decoration:none;-webkit-appearance:none;appearance:none}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.sm{min-height:38px;padding:0 14px;font-size:14px}
+.btn.big{min-height:64px;padding:0 34px;font-size:18px;width:100%}
+.btn[disabled]{opacity:.5;cursor:default}
+:is(a,button,input,select,textarea):focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+label{display:block;font-weight:600;font-size:.92rem;margin:16px 0 6px}
+input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);font:400 16px var(--f-body)}
+textarea{min-height:96px;resize:vertical}
+select option{color:#111}
+form .btn{margin-top:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>input{flex:1 1 220px;min-width:0}
+
+/* panneaux */
+.panel{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,34px);min-width:0}
+.narrow{max-width:620px;margin-left:auto;margin-right:auto}
+.center{text-align:center}
+.stack{display:grid;gap:16px}
+.sub{font-size:1.1rem;margin-top:8px}
+
+/* accueil : scène 3D */
+.hero{margin-top:22px}
+.stage{perspective:1300px;-webkit-perspective:1300px;padding:6px}
+.hcard{position:relative;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out;
+  border-radius:30px;border:1px solid rgba(244,201,93,.35);padding:clamp(26px,6vw,56px);
+  background:linear-gradient(150deg,rgba(40,54,140,.75),rgba(14,20,70,.82) 55%,rgba(40,14,60,.7));
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.04) inset}
+.hcard .z1{transform:translateZ(46px);-webkit-transform:translateZ(46px)}
+.hcard .z2{transform:translateZ(26px);-webkit-transform:translateZ(26px)}
+.hcard .z3{transform:translateZ(12px);-webkit-transform:translateZ(12px)}
+.star{position:absolute;right:clamp(14px,5vw,56px);top:clamp(14px,4vw,40px);width:clamp(86px,22vw,190px);height:auto;
+  transform:translateZ(80px);-webkit-transform:translateZ(80px);filter:drop-shadow(0 0 26px rgba(244,201,93,.7));animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{translate:0 0;rotate:-4deg}50%{translate:0 -10px;rotate:4deg}}
+.hcard h1{margin:14px 0 14px;max-width:11ch}
+.lead{max-width:34ch;font-size:1.12rem;color:#d6ddff}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{border:1px solid rgba(244,201,93,.5);color:var(--gold);border-radius:999px;padding:7px 16px;font-weight:600;font-size:.95rem;background:rgba(244,201,93,.08)}
+.hero .btn{margin-top:26px}
+
+/* jours */
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;perspective:1400px;-webkit-perspective:1400px}
+.aff{display:block;width:100%;height:auto;border-radius:14px;margin-bottom:16px}
+.pz{background:radial-gradient(circle at 90% 6%,rgba(244,201,93,.28),transparent 45%),linear-gradient(170deg,#2a3c9e,#0d1348 75%);border-color:rgba(244,201,93,.45)}
+.pz-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.pz-head .eyebrow{line-height:1.3}
+.pz-logo{height:46px;width:auto;max-width:45%;flex:none;background:#fff;border-radius:10px;padding:3px 5px}
+.pz h3{font-size:1.5rem;overflow-wrap:break-word}
+.why{font-weight:600;color:#f7e3a6;margin:8px 0 14px}
+.pz-foot{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-weight:600;color:var(--gold);font-size:.92rem}
+.day{border-radius:22px;border:1px solid rgba(244,201,93,.35);padding:22px;background:radial-gradient(circle at 88% 4%,rgba(244,201,93,.30),transparent 42%),linear-gradient(170deg,rgba(60,78,190,.35),rgba(14,20,70,.6));
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;box-shadow:0 20px 40px -24px rgba(0,0,0,.8);min-width:0}
+@media (min-width:860px){.d0{transform:rotateY(9deg)}.d2{transform:rotateY(-9deg)}}
+.day:hover{transform:rotateY(0deg) translateY(-8px) scale(1.02);box-shadow:0 30px 50px -22px rgba(244,201,93,.35)}
+.date{display:flex;align-items:baseline;gap:8px;color:var(--gold)}
+.date b{font:800 3.4rem/1 var(--f-display)}
+.date span{font-weight:600;text-transform:uppercase;letter-spacing:.1em;font-size:.85rem}
+.day h3{margin:8px 0 2px}
+.when{color:var(--mute);font-size:.95rem;margin-bottom:12px}
+.day ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.day li{display:grid;grid-template-columns:64px 1fr;gap:10px;font-size:.96rem;border-top:1px solid var(--line);padding-top:8px}
+.day time{color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}
+
+/* plan 3D */
+.mapbox{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:stretch}
+@media (max-width:760px){.mapbox{grid-template-columns:1fr}}
+.mapscene{position:relative;height:320px;border-radius:24px;overflow:hidden;border:1px solid var(--line);perspective:900px;-webkit-perspective:900px;background:linear-gradient(180deg,#0e1650,#1b2a78)}
+.plane{position:absolute;left:-10%;top:12%;width:120%;height:90%;transform:rotateX(58deg) rotateZ(-20deg);-webkit-transform:rotateX(58deg) rotateZ(-20deg);
+  background-color:#17236e;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:46px 46px;border-radius:16px}
+.road{position:absolute;background:rgba(244,201,93,.55);border-radius:6px}
+.r1{left:0;right:0;top:46%;height:14px}.r2{top:0;bottom:0;left:38%;width:14px}.r3{left:0;right:0;top:12%;height:8px;background:rgba(255,255,255,.28)}.r4{top:0;bottom:0;left:78%;width:8px;background:rgba(255,255,255,.28)}
+.blk{position:absolute;background:rgba(255,255,255,.12);border-radius:5px;box-shadow:0 6px 0 rgba(255,255,255,.08)}
+.b1{left:8%;top:60%;width:20%;height:26%}.b2{left:48%;top:62%;width:24%;height:22%}.b3{left:48%;top:18%;width:22%;height:20%}.b4{left:8%;top:20%;width:22%;height:18%}
+.ring{position:absolute;left:calc(38% - 28px);top:calc(46% - 28px);width:70px;height:70px;border-radius:50%;border:3px solid var(--gold);animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.3);opacity:1}100%{transform:scale(2.2);opacity:0}}
+.pin{position:absolute;left:46%;top:30%;width:44px;height:44px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(135deg,var(--gold),var(--gold2));box-shadow:0 18px 22px -8px rgba(0,0,0,.7);animation:bob 2.6s ease-in-out infinite}
+.pin::after{content:"";position:absolute;inset:13px;border-radius:50%;background:var(--night)}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.mapinfo{display:flex;flex-direction:column;gap:12px;justify-content:center}
+.mapinfo .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+
+/* affiches */
+.posters{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;perspective:1200px;-webkit-perspective:1200px}
+.poster{aspect-ratio:3/4;max-width:100%;border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(244,201,93,.4);
+  background:radial-gradient(circle at 70% 12%,rgba(244,201,93,.45),transparent 38%),linear-gradient(160deg,#25358f,#0d1348 70%);
+  transition:transform .4s cubic-bezier(.2,.7,.2,1);box-shadow:0 24px 40px -22px #000}
+.poster:hover{transform:rotateY(-10deg) rotateX(4deg) translateY(-6px)}
+.poster big{font:800 4.6rem/1 var(--f-display);color:var(--gold)}
+.poster small{display:block;color:var(--mute);font-size:.9rem}
+.poster img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.poster.img{padding:0;overflow:hidden}
+
+/* organisation / étapes */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.cell{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--glass);min-width:0}
+.cell h3{margin-bottom:6px}
+.reward{margin-top:56px;border-radius:26px;padding:clamp(22px,4vw,36px);border:1px solid rgba(244,201,93,.5);background:linear-gradient(120deg,rgba(244,201,93,.16),rgba(244,201,93,.04))}
+.reward h2{margin-bottom:8px}
+.foot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+/* carte d'invitation qui se retourne */
+.flip{perspective:1500px;-webkit-perspective:1500px;width:min(380px,100%);height:540px;margin:26px auto 0}
+.flipin{position:relative;width:100%;height:100%;transition:transform .9s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.flip.on .flipin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:26px;padding:26px;display:flex;flex-direction:column;box-shadow:0 40px 70px -30px #000}
+.front{border:1px solid rgba(244,201,93,.55);background:radial-gradient(circle at 80% 10%,rgba(244,201,93,.32),transparent 40%),linear-gradient(160deg,#2a3a9c,#0d1348 70%)}
+.front .nm{font:800 2.5rem/1.05 var(--f-display);margin:10px 0 6px;overflow-wrap:anywhere}
+.front .by{color:#d6ddff}
+.front .where{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;font-size:.95rem}
+.back{transform:rotateY(180deg);-webkit-transform:rotateY(180deg);background:linear-gradient(160deg,#fff,#eef1ff);color:#0a1030;align-items:center;text-align:center}
+.back .eyebrow{color:#8a5d00}
+.qr{width:284px;height:284px;max-width:100%;margin:14px 0;padding:12px;background:#fff;border-radius:14px;border:1px solid #d9def5;display:grid;place-items:center}
+.qr img,.qr canvas{max-width:100%;height:auto;display:block}
+.qrfail{font-size:.85rem;color:#444}
+.back p.small{font-size:.9rem;color:#33406e}
+.flipbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.linkbox{display:grid;gap:8px;margin-top:20px}
+.linkbox input{font-size:13px}
+
+/* parrain */
+.invs{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+.inv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--glass)}
+.inv small{display:block;color:var(--mute)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.empty{color:var(--mute);border:1px dashed var(--line);border-radius:16px;padding:18px;text-align:center}
+
+/* accueil / validation */
+.res{margin-top:22px;border-radius:18px;padding:18px;font-weight:600}
+.res.ok{background:rgba(111,220,174,.14);border:1px solid var(--ok);color:var(--ok)}
+.res.dup{background:rgba(255,184,107,.14);border:1px solid var(--warn);color:var(--warn)}
+.res.bad{background:rgba(255,154,154,.12);border:1px solid var(--bad);color:var(--bad)}
+.res small{display:block;font-weight:400;color:var(--ink);margin-top:4px}
+
+/* admin */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:18px}
+.tile{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--glass)}
+.tile b{display:block;font:800 2rem/1 var(--f-display);color:var(--gold);font-variant-numeric:tabular-nums}
+.tile span{font-size:.85rem;color:var(--mute)}
+.rks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rk{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--glass)}
+.rk.top{border-color:rgba(244,201,93,.7);background:rgba(244,201,93,.1)}
+.pos{font:800 1.3rem var(--f-display);color:var(--mute);text-align:center}
+.rk.top .pos{color:var(--gold)}
+.rkmain{min-width:0}
+.rkmain small{display:block;color:var(--mute);overflow-wrap:anywhere}
+.bar{display:block;height:6px;border-radius:6px;background:rgba(255,255,255,.1);margin:6px 0}
+.bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.num{font:800 1.6rem var(--f-display);font-variant-numeric:tabular-nums}
+.hint{font-size:.9rem;color:var(--mute);margin-top:10px}
+.steps{margin:12px 0 0;padding-left:22px;display:grid;gap:8px}
+.logo{height:56px;width:auto;max-width:40%;flex:none;border-radius:12px;background:#fff;padding:4px 6px;box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
+.top{padding-top:4px}
+.hero .row .btn{margin-top:0}
+.checks{display:grid;gap:8px}
+.check{display:flex;align-items:center;gap:12px;margin:0;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.05);font-weight:500;cursor:pointer}
+.check input{width:22px;height:22px;min-height:0;padding:0;flex:none;accent-color:var(--gold)}
+.sec{margin-top:26px}
+.sec:first-of-type{margin-top:0}
+
+.cdbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;margin-top:10px;display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 14px;border-radius:999px;background:rgba(10,16,48,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(244,201,93,.45);font-size:.92rem}
+.cdbar b{font:800 1.05rem var(--f-display);color:var(--gold);font-variant-numeric:tabular-nums;min-width:2ch;text-align:center}
+.cdbar-t{color:var(--mute);margin-right:4px}
+.intro{min-height:calc(100vh - 40px);min-height:calc(100svh - 40px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:24px 4px 40px}
+.intro-logo{height:120px;width:auto;max-width:70%;background:#fff;border-radius:18px;padding:10px 14px;box-shadow:0 18px 40px -16px rgba(0,0,0,.7)}
+.cd-xl{max-width:560px;width:100%;margin-top:12px}
+.cd-xl .cd-box b{font-size:clamp(2.2rem,11vw,4rem)}
+.intro-date{color:var(--mute);margin:4px 0 12px}
+html.noscroll,body.noscroll{overflow:hidden;height:100%}
+.cd-big{margin-top:26px}
+.cd-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px;max-width:520px}
+.cd-box{border:1px solid rgba(244,201,93,.45);border-radius:16px;padding:12px 4px;text-align:center;background:rgba(10,16,48,.55)}
+.cd-box b{display:block;font:800 clamp(1.5rem,6vw,2.3rem)/1 var(--f-display);color:var(--gold);font-variant-numeric:tabular-nums}
+.cd-box span{display:block;margin-top:6px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* finition : grain léger, profondeur et boutons plus soignés */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.06;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+h1{letter-spacing:-.035em}
+.eyebrow{letter-spacing:.18em}
+.btn{box-shadow:0 12px 28px -14px rgba(244,201,93,.75);transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 16px 34px -14px rgba(244,201,93,.9)}
+.btn.ghost{box-shadow:none}
+.hcard{box-shadow:0 50px 90px -40px rgba(0,0,0,.85),0 0 90px -24px rgba(244,201,93,.28),0 0 0 1px rgba(255,255,255,.05) inset}
+.panel{box-shadow:0 30px 60px -36px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.08) inset}
+.cd-box{box-shadow:0 14px 30px -20px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.06) inset}
+.intro-logo{box-shadow:0 0 70px -12px rgba(244,201,93,.5),0 18px 40px -16px rgba(0,0,0,.7)}
+.day{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+
+/* animations : entrées douces, chiffres qui rebondissent, éclats dorés */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes glow{0%,100%{box-shadow:0 12px 28px -14px rgba(244,201,93,.75)}50%{box-shadow:0 14px 42px -6px rgba(244,201,93,.95)}}
+@keyframes shine{from{transform:translateX(-120%) skewX(-20deg)}to{transform:translateX(260%) skewX(-20deg)}}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes spk{from{transform:translate(-50%,-50%) scale(1);opacity:1}to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(.3);opacity:0}}
+.intro-logo{animation:pop .9s cubic-bezier(.2,.8,.2,1) backwards}
+.intro .eyebrow{animation:rise .8s .15s backwards}
+.intro-date{animation:rise .8s .3s backwards}
+.cd-xl .cd-box{animation:rise .7s backwards}
+.cd-xl .cd-box:nth-child(1){animation-delay:.35s}
+.cd-xl .cd-box:nth-child(2){animation-delay:.45s}
+.cd-xl .cd-box:nth-child(3){animation-delay:.55s}
+.cd-xl .cd-box:nth-child(4){animation-delay:.65s}
+#intro-go{animation:rise .8s .7s backwards,glow 2.6s 1.6s ease-in-out infinite}
+.bump{animation:bump .35s ease-out}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-120%);pointer-events:none}
+.btn:hover::after{animation:shine .9s ease}
+.hero .z1{animation:rise .9s .1s backwards}
+.hero .z2{animation:rise .9s .25s backwards}
+.hero .z3{animation:rise .9s .4s backwards}
+.days .day{animation:rise .7s backwards}
+.days .day:nth-child(1){animation-delay:.1s}
+.days .day:nth-child(2){animation-delay:.22s}
+.days .day:nth-child(3){animation-delay:.34s}
+.spk{position:fixed;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:50;animation:spk 1.2s cubic-bezier(.2,.7,.3,1) forwards}
+
+/* esprit « fiche produit » : grand mot en filigrane, chiffres forts, halo doré */
+.hero-word{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) translateZ(-30px);white-space:nowrap;pointer-events:none;font:800 clamp(4.5rem,24vw,12rem)/1 var(--f-display);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(244,201,93,.45);opacity:.9;z-index:0}
+.hcard{overflow:visible}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats>div{padding:22px 8px;text-align:center}
+.stats>div+div{border-left:1px solid var(--line)}
+.stats b{display:block;font:800 clamp(1.8rem,7vw,3.4rem)/1 var(--f-display);color:var(--gold);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stats span{display:block;margin-top:8px;color:var(--mute);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+.days .day{background:linear-gradient(170deg,rgba(255,255,255,.08),rgba(255,255,255,.02))}
+
+/* essai : carte 3D du logo qui tourne sur l'écran d'attente */
+.coin{width:170px;height:170px;margin:0 auto;perspective:800px;animation:rise .9s backwards}
+.coin-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:coinspin 7s linear infinite}
+.coin-f,.coin-b{position:absolute;inset:0;border-radius:30px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;box-shadow:0 0 70px -8px rgba(244,201,93,.65),0 24px 40px -18px rgba(0,0,0,.8)}
+.coin-f{background:#fff;padding:16px}
+.coin-f img{width:100%;height:auto;max-height:100%;object-fit:contain;display:block}
+.coin-b{transform:rotateY(180deg);-webkit-transform:rotateY(180deg);background:radial-gradient(circle at 30% 25%,#fff6cf,#f4c95d 45%,#d79b2f);color:#2a1a00;font:800 2rem/1 var(--f-display);letter-spacing:.12em}
+@keyframes coinspin{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
+</style>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="wrap"><div id="app"></div></div>
+<noscript><p style="padding:20px">Ce site demande JavaScript pour fonctionner.</p></noscript>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<script>
+/* =====================================================================
+   ZONE À MODIFIER : tout le contenu du site est ici.
+   Changez les horaires, le programme, l'adresse, les coordonnées GPS, etc.
+   ===================================================================== */
+var CONFIG = {
+  // Lien public du site (sert à construire les liens et les codes QR).
+  siteUrl: "https://izzy22444.github.io/MMPE-No-l/",
+
+  eglise: {
+    nom: "Mission Mondiale Parole Éternelle",
+    adresse: "Adresse à renseigner, Kinshasa",
+    repere: "Point de repère à renseigner (rond-point, arrêt de bus, grand bâtiment proche)",
+    lat: -4.3317,            // latitude GPS de l'église (à remplacer)
+    lng: 15.3139             // longitude GPS de l'église (à remplacer)
+  },
+
+  titre: "Noël à l'église",
+  accroche: "Trois soirées pour célébrer la naissance de Jésus, en famille et entre amis.",
+  datesTexte: "22, 23 et 24 décembre",
+  // Début du compte à rebours : premier soir, heure de Kinshasa. Modifiez-la quand l'heure est confirmée.
+  debut: "2026-12-22T16:00:00+01:00",
+
+  // Numéro WhatsApp de l'organisation (avec indicatif, ex. "243812345678").
+  // S'il est rempli, l'invité peut y envoyer son inscription en un clic.
+  whatsappOrga: "243987377162",
+
+  // Codes d'accès. CHANGEZ-LES avant de partager le site.
+  // codeParrains : donné aux parrains pour ouvrir leur espace (lien #parrains).
+  // codeAdmin : réservé à vous, pour ouvrir votre tableau de bord (lien #admin).
+  codeParrains: "parrains-noel-2026",
+  codeAdmin: "0000",
+
+  // Nom affiché en haut (à gauche) et en bas à gauche de chaque page.
+  nomHaut: "Jeunesse de la M.M.P.E",
+  nomBas: "Mission Mondiale Parole Éternelle",
+
+  // Essai : true affiche le logo en carte 3D qui tourne sur l'écran d'attente. Mettez false pour revenir au logo simple.
+  essai: false,
+  // Logo (affiché en haut à droite). Remplacez par une autre image si besoin.
+  logo: "data:image/jpeg;base64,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",
+
+  // Une entrée par jour : date au format AAAA-MM-JJ, heure, thème et programme.
+  jours: [
+    { date: "2026-12-22", heure: "16h00", theme: "Soirée cinéma",
+      programme: [["16h00",""]] },
+    { date: "2026-12-23", heure: "16h00", theme: "Conférence",
+      programme: [["16h00",""]] },
+    { date: "2026-12-24", heure: "16h00", theme: "Bal festif",
+      programme: [["16h00",""]] }
+  ],
+
+  organisation: [
+    { titre: "À l'entrée", texte: "Montrez votre code QR à l'équipe d'accueil. Elle le scanne et vous installe." },
+  ],
+
+  // Affiches : une image par soirée, dans l'ordre, avec { src: "adresse de l'image", alt: "description" }.
+  // Chaque image s'affiche en haut de la carte de sa soirée, au-dessus du programme.
+  affiches: [],
+
+  recompense: "Celui ou celle qui invite le plus de personnes, et dont les invités viennent, reçoit une récompense à la fin des trois soirées.",
+
+  message: "Bonjour ! {parrain} t'invite au Noël de {eglise} les {dates}. Inscris-toi avec ton nom et ton numéro de téléphone pour recevoir ton code QR d'entrée : {lien}"
+};
+/* ================== FIN DE LA ZONE À MODIFIER ====================== */
+
+(function () {
+  "use strict";
+  var app = document.getElementById("app");
+
+  /* ---------- utilitaires ---------- */
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var LS = {
+    get: function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  function enc(s) { return Array.prototype.map.call(new TextEncoder().encode(s), function (b) { return ("0" + b.toString(16)).slice(-2); }).join(""); }
+  function dec(h) {
+    if (!/^([0-9a-f]{2})+$/.test(h)) return "";
+    try { return new TextDecoder().decode(new Uint8Array(h.match(/../g).map(function (x) { return parseInt(x, 16); }))); } catch (e) { return ""; }
+  }
+  function clean(s) { return String(s).replace(/[|\n\r]/g, " ").replace(/\s+/g, " ").trim().slice(0, 28); }
+  function rid() { var a = new Uint8Array(5); crypto.getRandomValues(a); return Array.prototype.map.call(a, function (b) { return ("0" + b.toString(36)).slice(-2); }).join("").slice(0, 8); }
+  function siteBase() { return CONFIG.siteUrl || LS.get("noel.site", "") || location.href.split("#")[0]; }
+  function linkFor(kind, hex) { return siteBase() + "#" + kind + "-" + hex; }
+  function todayIso() { return new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Kinshasa" }).format(new Date()); }
+  function dayText(iso) {
+    var t = new Date(iso + "T12:00:00Z").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  function dayParts(iso) {
+    return { n: String(parseInt(iso.slice(8), 10)), m: new Date(iso + "T12:00:00Z").toLocaleDateString("fr-FR", { month: "long", timeZone: "UTC" }) };
+  }
+  function timeText(ts) { return new Date(ts).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Kinshasa" }); }
+  function dateShort(iso) { return new Date(iso + "T12:00:00Z").toLocaleDateString("fr-FR", { day: "numeric", month: "short", timeZone: "UTC" }); }
+  function inviteMessage(parrain, invite, lien) {
+    return CONFIG.message.replace("{invite}", invite).replace("{parrain}", parrain).replace("{eglise}", CONFIG.eglise.nom).replace("{dates}", CONFIG.datesTexte).replace("{lien}", lien);
+  }
+  function waLink(text) { return "https://wa.me/?text=" + encodeURIComponent(text); }
+  function flash(btn, txt) { var o = btn.textContent; btn.textContent = txt; setTimeout(function () { btn.textContent = o; }, 1600); }
+  function copyText(text, btn) {
+    var done = function () { if (btn) flash(btn, "Copié"); };
+    try {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+    } catch (e) { fallbackCopy(text); done(); }
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove();
+  }
+  function parsePayload(h) {
+    var p = dec(h).split("|");
+    if (p.length < 4 || !p[0] || !p[1] || !/^\d{8,15}$/.test(p[2])) return null;
+    return { parrain: p[0], invite: p[1], tel: p[2], id: p[2], jours: p[3], hex: h };
+  }
+  function normPhone(v) {
+    var d = String(v).replace(/\D/g, "");
+    if (d.indexOf("00") === 0) d = d.slice(2);
+    if (d.length === 10 && d.charAt(0) === "0") d = "243" + d.slice(1);
+    return d;
+  }
+  function phoneShow(d) { return d.length === 12 && d.indexOf("243") === 0 ? "+243 " + d.slice(3, 6) + " " + d.slice(6, 9) + " " + d.slice(9) : "+" + d; }
+  function daysText(code) {
+    var out = [];
+    String(code || "").split("").forEach(function (c) { var j = CONFIG.jours[parseInt(c, 10) - 1]; if (j) out.push(dateShort(j.date)); });
+    return out.length ? out.join(", ") : "non précisé";
+  }
+  function jourText(j) {
+    var i = parseInt(j, 10);
+    return i >= 1 && CONFIG.jours[i - 1] ? dayText(CONFIG.jours[i - 1].date) : "Les trois soirées";
+  }
+  function bindCopy(root) {
+    root.querySelectorAll("[data-copy]").forEach(function (b) { b.addEventListener("click", function () { copyText(b.getAttribute("data-copy"), b); }); });
+  }
+
+  /* ---------- capacités de la plateforme (facultatives) ---------- */
+  var caps = { db: null, user: null, dl: null, admin: false };
+  function use(n) {
+    try { return window.claude && window.claude.use ? window.claude.use(n).then(function (x) { return x || null; }, function () { return null; }) : Promise.resolve(null); }
+    catch (e) { return Promise.resolve(null); }
+  }
+  var capsReady = Promise.all([use("db"), use("user"), use("downloads")]).then(function (r) {
+    caps.db = r[0]; caps.user = r[1]; caps.dl = r[2];
+    if (!caps.user) return;
+    return Promise.all([caps.user.canEdit(), caps.user.isOwner()]).then(function (v) { caps.admin = !!(v[0] || v[1]); }, function () {});
+  });
+
+  /* ---------- blocs communs ---------- */
+  function head() { return '<header class="top"><a class="brand" href="#"><span class="dot"></span>' + esc(CONFIG.nomHaut) + '</a><img class="logo" src="' + CONFIG.logo + '" alt="Logo de la M.M.P.E"></header>'; }
+  function invalid() {
+    return head() + '<section class="panel narrow center"><h2>Lien incomplet</h2><p class="muted">Ce lien semble coupé ou abîmé. Demandez à la personne qui vous l\'a envoyé de le renvoyer en entier.</p><p style="margin-top:18px"><a class="btn" href="#">Voir le programme</a></p></section>';
+  }
+  function mapUrls() {
+    var e = CONFIG.eglise, ll = e.lat + "," + e.lng;
+    return {
+      g: "https://www.google.com/maps/search/?api=1&query=" + ll,
+      a: "https://maps.apple.com/?ll=" + ll + "&q=" + encodeURIComponent(e.nom),
+      w: "https://waze.com/ul?ll=" + ll + "&navigate=yes"
+    };
+  }
+  function mapHtml() {
+    var u = mapUrls(), e = CONFIG.eglise;
+    return '<section id="plan"><h2>Comment nous trouver</h2><div class="mapbox">' +
+      '<div class="mapscene" role="img" aria-label="Plan stylisé avec la position de l\'église"><div class="plane"><i class="road r1"></i><i class="road r2"></i><i class="road r3"></i><i class="road r4"></i><i class="blk b1"></i><i class="blk b2"></i><i class="blk b3"></i><i class="blk b4"></i><i class="ring"></i></div><i class="pin"></i></div>' +
+      '<div class="panel mapinfo"><h3>' + esc(e.nom) + '</h3><p>' + esc(e.adresse) + '</p><p class="muted">' + esc(e.repere) + '</p>' +
+      '<div class="links"><a class="btn" target="_blank" rel="noopener" href="' + u.g + '">Google Maps</a><a class="btn ghost" target="_blank" rel="noopener" href="' + u.a + '">Plans (iPhone)</a><a class="btn ghost" target="_blank" rel="noopener" href="' + u.w + '">Waze</a></div></div></div></section>';
+  }
+  /* une affiche par soirée : tout le texte est visible, rien n'est coupé */
+  function posterHtml(j, i) {
+    var d = dayParts(j.date);
+    var prog = "<ul>" + j.programme.map(function (p) { return "<li><time>" + esc(p[0]) + "</time><span>" + esc(p[1]) + "</span></li>"; }).join("") + "</ul>";
+    if (CONFIG.affiches[i]) {
+      return '<article class="day d' + i + ' pz"><img class="aff" src="' + esc(CONFIG.affiches[i].src) + '" alt="' + esc(CONFIG.affiches[i].alt || "Affiche") + '">' + prog + "</article>";
+    }
+    return '<article class="day d' + i + ' pz">' +
+      '<div class="date"><b>' + esc(d.n) + "</b><span>" + esc(d.m) + "</span></div>" +
+      "<h3>" + esc(j.theme) + '</h3><p class="when">' + esc(dayText(j.date)) + " · " + esc(j.heure) + "</p>" + prog +
+      "</article>";
+  }
+  function daysHtml() {
+    return '<section id="programme"><h2>Programme et affiches des trois soirées</h2><div class="days">' + CONFIG.jours.map(posterHtml).join("") + "</div></section>";
+  }
+  function postersHtml() {
+    var inner;
+    if (CONFIG.affiches.length) {
+      inner = CONFIG.affiches.map(function (a) { return '<div class="poster img"><img src="' + esc(a.src) + '" alt="' + esc(a.alt || "Affiche") + '"></div>'; }).join("");
+    } else {
+      inner = CONFIG.jours.map(function (j) {
+        var d = dayParts(j.date);
+        return '<div class="poster"><div><span class="eyebrow">' + esc(CONFIG.titre) + "</span><big>" + esc(d.n) + "</big><small>" + esc(d.m) + " " + esc(j.date.slice(0, 4)) + "</small></div><div><b>" + esc(j.theme) + "</b><small>" + esc(j.heure) + " · " + esc(CONFIG.eglise.nom) + "</small></div></div>";
+      }).join("");
+    }
+    return '<section id="affiches"><h2>Les affiches</h2><div class="posters">' + inner + "</div></section>";
+  }
+  function orgHtml() {
+    return '<section id="organisation"><h2>Organisation</h2><div class="grid3">' + CONFIG.organisation.map(function (o) { return '<div class="cell"><h3>' + esc(o.titre) + "</h3><p class=\"muted\">" + esc(o.texte) + "</p></div>"; }).join("") + "</div></section>";
+  }
+  function footHtml() { return '<div class="foot"><span>' + esc(CONFIG.nomBas) + '</span><span>Entrée libre</span></div>'; }
+  function drawQR(el, text) {
+    el.innerHTML = "";
+    if (typeof QRCode === "undefined") { el.innerHTML = '<p class="qrfail">Le code QR ne s\'est pas chargé. Rechargez la page.</p>'; return; }
+    try { new QRCode(el, { text: text, width: 256, height: 256, colorDark: "#0a1030", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.L }); }
+    catch (e) { el.innerHTML = '<p class="qrfail">Code QR indisponible.</p>'; }
+  }
+
+  /* ---------- vue : accueil (page des invités) ---------- */
+  var cdTimer = null;
+  function cdBox(k, label) { return '<div class="cd-box"><b data-cd="' + k + '">--</b><span>' + label + "</span></div>"; }
+  function cdBigHtml() {
+    return '<div class="cd-big" role="timer" aria-label="Compte à rebours"><p class="eyebrow">Début de la première soirée</p><div class="cd-row">' +
+      cdBox("d", "Jours") + cdBox("h", "Heures") + cdBox("m", "Minutes") + cdBox("s", "Secondes") + "</div></div>";
+  }
+  function cdBarHtml() {
+    return '<div class="cdbar" role="timer" aria-label="Compte à rebours"><span class="cdbar-t">Début dans</span><b data-cd="d">--</b>j <b data-cd="h">--</b>h <b data-cd="m">--</b>min <b data-cd="s">--</b>s</div>';
+  }
+  function coinHtml() {
+    return '<div class="coin" aria-hidden="true"><div class="coin-in"><div class="coin-f"><img src="' + CONFIG.logo + '" alt=""></div><div class="coin-b">NOËL</div></div></div>';
+  }
+  function introHtml() {
+    try { if (sessionStorage.getItem("noel.intro") === "1") return ""; } catch (e) {}
+    return '<section class="intro" id="intro" aria-label="Compte à rebours">' + (CONFIG.essai ? coinHtml() : '<img class="intro-logo" src="' + CONFIG.logo + '" alt="Logo de la M.M.P.E">') + '<p class="eyebrow">Début de la première soirée</p>' +
+      '<div class="cd-row cd-xl">' + cdBox("d", "Jours") + cdBox("h", "Heures") + cdBox("m", "Minutes") + cdBox("s", "Secondes") + "</div>" +
+      '<p class="intro-date">' + esc(CONFIG.titre) + " · " + esc(CONFIG.datesTexte) + '</p><button class="btn big" id="intro-go" type="button">Découvrir</button></section>';
+  }
+  function guestHead() { return introHtml() + head(); }
+  /* tant que l'écran d'accueil est là, on bloque le défilement : il faut appuyer sur Découvrir */
+  function lockScroll() { document.documentElement.classList.add("noscroll"); document.body.classList.add("noscroll"); }
+  function unlockScroll() { document.documentElement.classList.remove("noscroll"); document.body.classList.remove("noscroll"); }
+  function blockIfLocked(e) { if (document.body.classList.contains("noscroll")) e.preventDefault(); }
+  function blockKeys(e) {
+    if (!document.body.classList.contains("noscroll")) return;
+    if ([" ", "ArrowDown", "ArrowUp", "PageDown", "PageUp", "End", "Home"].indexOf(e.key) !== -1) e.preventDefault();
+  }
+  window.addEventListener("wheel", blockIfLocked, { passive: false });
+  window.addEventListener("touchmove", blockIfLocked, { passive: false });
+  window.addEventListener("keydown", blockKeys);
+  function cdTick() {
+    var t = new Date(CONFIG.debut).getTime() - Date.now();
+    if (isNaN(t)) return;
+    var over = t <= 0, v = { d: 0, h: 0, m: 0, s: 0 };
+    if (!over) {
+      v.d = Math.floor(t / 86400000); v.h = Math.floor(t % 86400000 / 3600000);
+      v.m = Math.floor(t % 3600000 / 60000); v.s = Math.floor(t % 60000 / 1000);
+    }
+    document.querySelectorAll("[data-cd]").forEach(function (el) {
+      var k = el.getAttribute("data-cd");
+      var val = k === "d" ? String(v[k]) : String(v[k]).padStart(2, "0");
+      if (el.textContent !== val) { el.textContent = val; el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
+    });
+  }
+  function startCountdown() {
+    if (cdTimer) { clearInterval(cdTimer); cdTimer = null; }
+    if (!document.querySelector("[data-cd]")) return;
+    cdTick(); cdTimer = setInterval(cdTick, 1000);
+  }
+  var STAR = '<svg class="star" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b8"/><stop offset="1" stop-color="#e0a22f"/></linearGradient></defs><path fill="url(#sg)" d="M50 2 L58 42 L98 50 L58 58 L50 98 L42 58 L2 50 L42 42 Z"/><path fill="url(#sg)" opacity=".7" transform="rotate(45 50 50) scale(.72) translate(19.4 19.4)" d="M50 2 L58 42 L98 50 L58 58 L50 98 L42 58 L2 50 L42 42 Z"/></svg>';
+  function heroHtml() {
+    return '<section class="hero"><div class="stage" id="stage"><div class="hcard" id="hcard"><div class="hero-word" aria-hidden="true">NOËL</div>' + STAR +
+      '<p class="eyebrow z3">' + esc(CONFIG.datesTexte) + " " + esc(CONFIG.jours[0].date.slice(0, 4)) + "</p>" +
+      '<h1 class="z1">' + esc(CONFIG.titre) + '</h1><p class="lead z2">' + esc(CONFIG.accroche) + "</p>" +
+      cdBigHtml() + '<div class="chips z3">' + CONFIG.jours.map(function (j) { var d = dayParts(j.date); return '<span class="chip">' + esc(d.n + " " + d.m + " · " + j.heure) + "</span>"; }).join("") + "</div>" +
+      '<div class="row z2" style="margin-top:26px"><a class="btn" id="goreg" href="#reg">Je m\'inscris</a><a class="btn ghost" id="goplan" href="#plan">Plan d\'accès</a></div></div></div>' + statsHtml() + '</section>';
+  }
+  function statsHtml() {
+    return '<div class="stats" aria-label="Chiffres clés"><div><b>3</b><span>soirées</span></div><div><b>1</b><span>code QR par invité</span></div><div><b>Libre</b><span>entrée</span></div></div>';
+  }
+  function bindHero() {
+    var stage = document.getElementById("stage"), card = document.getElementById("hcard");
+    if (!stage) return;
+    stage.addEventListener("pointermove", function (ev) {
+      var r = stage.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5;
+      card.style.setProperty("--ry", (x * 12).toFixed(2) + "deg"); card.style.setProperty("--rx", (-y * 10).toFixed(2) + "deg");
+    });
+    stage.addEventListener("pointerleave", function () { card.style.setProperty("--ry", "0deg"); card.style.setProperty("--rx", "0deg"); });
+    [["goreg", "reg"], ["goplan", "plan"]].forEach(function (a) {
+      var b = document.getElementById(a[0]);
+      if (b) b.addEventListener("click", function (e) { e.preventDefault(); var t = document.getElementById(a[1]); if (t) t.scrollIntoView({ behavior: "smooth" }); });
+    });
+  }
+  function viewHome() { viewGuest(""); }
+
+  /* ---------- vue : espace parrain ---------- */
+  function parseParrainPayload(raw) {
+    var parts = String(raw || "").split("|");
+    var tel = normPhone(parts[1] || "");
+    return { nom: clean(parts[0] || ""), tel: /^\d{8,15}$/.test(tel) ? tel : "" };
+  }
+  function encParrain(nom, tel) { return enc(clean(nom) + (tel ? "|" + tel : "")); }
+  function shareBlock(nom, tel) {
+    var hex = encParrain(nom, tel), lien = linkFor("i", hex), msg = inviteMessage(nom, "", lien);
+    return '<div class="linkbox"><label for="slink" style="margin:0">Votre lien à envoyer à vos invités</label><div class="row"><input id="slink" readonly value="' + esc(lien) + '"><button class="btn ghost sm" type="button" data-copy="' + esc(lien) + '">Copier</button></div></div>' +
+      '<div class="row" style="margin-top:16px"><a class="btn" target="_blank" rel="noopener" href="' + esc(waLink(msg)) + '">Envoyer sur WhatsApp</a><a class="btn ghost" href="#i-' + hex + '">Voir ce que verra l\'invité</a></div>';
+  }
+  function viewParrain(hex) {
+    var pp = parseParrainPayload(dec(hex)), nom = pp.nom;
+    if (!nom) { app.innerHTML = invalid(); return; }
+    app.innerHTML = head() + '<section class="panel narrow" style="margin-top:26px"><p class="eyebrow">Espace parrain</p><h1 style="font-size:clamp(2rem,6vw,3rem)">Bonjour ' + esc(nom) + "</h1>" +
+      '<p class="sub">Envoyez le lien ci-dessous à toutes les personnes que vous invitez. Chacune s\'inscrit avec son nom et son numéro de téléphone, choisit ses soirées et reçoit son code QR personnel, valable les trois soirées.</p>' +
+      '<p class="muted" style="margin:10px 0 18px">À l\'entrée, l\'équipe scanne le code et l\'invité est compté pour vous. ' + esc(CONFIG.recompense) + "</p>" + shareBlock(nom, pp.tel) + "</section>" + footHtml();
+    bindCopy(app);
+    document.getElementById("slink").addEventListener("focus", function (e) { e.target.select(); });
+  }
+
+  /* ---------- code d'accès (une fois saisi, retenu sur cet appareil) ---------- */
+  function gate(kind, code, next) {
+    if (LS.get("noel.ok." + kind, false) === true) { next(); return; }
+    app.innerHTML = head() + '<section class="panel narrow" style="margin-top:26px"><p class="eyebrow">Accès réservé</p><h1 style="font-size:clamp(2rem,6vw,3rem)">Code d\'accès</h1>' +
+      '<p class="sub">Entrez le code qui vous a été donné.</p><form id="gcf" autocomplete="off"><label for="gcode" style="margin-top:0">Code</label><input id="gcode" type="password" required autocomplete="off"><button class="btn" type="submit">Entrer</button></form><p id="gcerr" class="hint" style="color:var(--bad)" role="alert"></p></section>' + footHtml();
+    document.getElementById("gcf").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = document.getElementById("gcode").value.trim();
+      if (v && v === code) { LS.set("noel.ok." + kind, true); next(); }
+      else { document.getElementById("gcerr").textContent = "Code incorrect."; }
+    });
+  }
+
+  /* ---------- vue : espace des parrains (lien réservé aux dirigeants) ---------- */
+  function viewParrains() {
+    app.innerHTML = head() + '<section class="panel narrow" style="margin-top:26px"><p class="eyebrow">Espace des parrains</p><h1 style="font-size:clamp(2rem,6vw,3rem)">Devenir parrain</h1>' +
+      '<p class="sub" id="rsub">Entrez votre prénom, votre nom et votre numéro WhatsApp. Votre lien est enregistré tout de suite.</p>' +
+      '<form id="rf" autocomplete="off"><label for="rname">Votre prénom et votre nom</label><input id="rname" maxlength="28" required placeholder="Ex. Jean Mukendi">' +
+      '<label for="rtel">Votre numéro WhatsApp</label><input id="rtel" type="tel" inputmode="tel" required placeholder="Ex. 0812345678"><button class="btn" type="submit">Obtenir mon lien de parrain</button></form><div id="rres"></div>' +
+      '<p class="hint" id="rhint">Vérifiez bien votre nom et votre numéro avant d\'envoyer : une fois enregistrés, ils ne peuvent plus être modifiés. En cas d\'erreur, demandez à l\'administrateur.</p></section>' +
+      '<section class="reward" style="margin-top:26px"><p class="eyebrow">La note</p><h2>Comment on gagne</h2><p>' + esc(CONFIG.recompense) + '</p>' +
+      '<ol class="steps"><li>Vous recevez votre lien de parrain ci-dessus.</li><li>Vous l\'envoyez à vos invités. Chacun s\'inscrit avec son nom et son téléphone, puis reçoit son code QR, valable les trois soirées.</li><li>À l\'entrée, l\'équipe scanne le code : l\'invité est compté pour vous, une seule fois.</li></ol></section>' +
+      '<section class="panel narrow" style="margin-top:26px"><h2 style="font-size:1.3rem">Classement des parrains</h2><ul class="rks" id="prk"><li class="empty">Chargement…</li></ul></section>' + footHtml();
+    var box = document.getElementById("rres"), inp = document.getElementById("rname");
+    var tinp = document.getElementById("rtel");
+    function show(nom, tel) {
+      box.innerHTML = '<div class="res ok" style="margin-top:22px">Bienvenue ' + esc(nom) + "<small>Votre lien est prêt. Envoyez-le à vos invités : chacun s'inscrit et reçoit son code QR.</small></div>" + shareBlock(nom, tel);
+      bindCopy(box);
+      document.getElementById("slink").addEventListener("focus", function (e) { e.target.select(); });
+    }
+    var me = LS.get("noel.moi", ""), mt = LS.get("noel.moitel", "");
+    if (me && mt) {
+      ["rsub", "rf", "rhint"].forEach(function (id) { var el = document.getElementById(id); if (el) el.remove(); });
+      show(me, mt);
+      // si l'administrateur a supprimé l'inscription, on repart du formulaire
+      capsReady.then(function () {
+        if (!caps.db || LS.get("noel.moisync", "") !== mt) return;
+        caps.db.collection("parrains").doc(mt).get().then(function (snap) {
+          if (!snap.exists) { LS.set("noel.moi", ""); LS.set("noel.moitel", ""); LS.set("noel.moisync", ""); render(); }
+        }).catch(function () {});
+      });
+    }
+    document.getElementById("rf").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var n = clean(inp.value), t = normPhone(tinp.value);
+      if (!n) return;
+      if (!/^\d{8,15}$/.test(t)) { box.innerHTML = '<p class="hint" style="color:var(--bad)">Ce numéro n\'est pas valide. Exemple : 0812345678</p>'; return; }
+      LS.set("noel.moi", n); LS.set("noel.moitel", t); inp.value = n; tinp.value = t;
+      ["rsub", "rf", "rhint"].forEach(function (id) { var el = document.getElementById(id); if (el) el.remove(); });
+      show(n, t);
+      capsReady.then(function () {
+        if (caps.db) caps.db.collection("parrains").doc(t).set({ nom: n, tel: t, ts: Date.now() }).then(function () { LS.set("noel.moisync", t); }).catch(function () {});
+      });
+    });
+    var prk = document.getElementById("prk");
+    capsReady.then(function () {
+      if (!caps.db) { prk.innerHTML = '<li class="empty">Le classement vous sera communiqué par l\'administrateur.</li>'; return; }
+      unsub = caps.db.collection("checkins").onSnapshot(function (snap) {
+        var by = {};
+        snap.docs.forEach(function (d) { var x = d.data() || {}, nm = String(x.parrain || ""); if (!nm) return; var k = nm.trim().toLowerCase(); (by[k] = by[k] || { nom: nm, n: 0 }).n++; });
+        var rk = Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return b.n - a.n || a.nom.localeCompare(b.nom); });
+        var max = Math.max.apply(null, [1].concat(rk.map(function (x) { return x.n; })));
+        prk.innerHTML = rk.length ? rk.map(function (x, i) {
+          return '<li class="rk' + (i === 0 ? " top" : "") + '"><span class="pos">' + (i + 1) + '</span><div class="rkmain"><b>' + esc(x.nom) + '</b><span class="bar"><i style="width:' + Math.round(x.n / max * 100) + '%"></i></span></div><span class="num">' + x.n + "</span></li>";
+        }).join("") : '<li class="empty">Aucun invité scanné pour le moment.</li>';
+      }, function () { prk.innerHTML = '<li class="empty">Le classement vous sera communiqué par l\'administrateur.</li>'; });
+    });
+  }
+
+  /* ---------- vue : page des invités ---------- */
+  function viewGuest(hex) {
+    var pp0 = hex ? parseParrainPayload(dec(hex)) : null;
+    if (hex && !pp0.nom) { app.innerHTML = invalid(); return; }
+    var parrain = pp0 ? pp0.nom : "", parrainTel = pp0 ? pp0.tel : "", key = "noel.guest." + (hex || "general");
+    function rest() { return daysHtml() + mapHtml() + orgHtml() + footHtml(); }
+
+    function paintForm(pre) {
+      pre = pre || {};
+      var intro = hex
+        ? '<section class="center" style="margin-top:26px"><p class="eyebrow">Invitation de ' + esc(parrain) + '</p><h1 style="font-size:clamp(2.2rem,7vw,3.4rem);margin-top:8px">' + esc(CONFIG.titre) + '</h1><p class="lead" style="margin:12px auto 0">' + esc(CONFIG.accroche) + "</p></section>"
+        : heroHtml();
+      app.innerHTML = guestHead() + intro +
+        '<section class="panel narrow" id="reg" style="margin-top:26px"><h2 style="font-size:1.4rem">Inscris-toi pour recevoir ton code QR</h2><form id="gf" autocomplete="on">' +
+        '<label for="gname" style="margin-top:0">Ton nom complet</label><input id="gname" name="name" maxlength="28" required autocomplete="name">' +
+        '<label for="gtel">Ton numéro de téléphone</label><input id="gtel" name="tel" type="tel" inputmode="tel" required autocomplete="tel" placeholder="Ex. 0812345678">' +
+        '<label>Quand viendras-tu ?</label><div class="checks">' +
+        CONFIG.jours.map(function (j, i) { return '<label class="check" for="gj' + (i + 1) + '"><input type="checkbox" id="gj' + (i + 1) + '" value="' + (i + 1) + '"><span>' + esc(dayText(j.date)) + " · " + esc(j.heure) + "</span></label>"; }).join("") + "</div>" +
+        (hex ? "" : '<label for="gpar">Qui t\'a invité ? (obligatoire)</label><input id="gpar" maxlength="28" placeholder="Prénom et nom de ton parrain">') +
+        '<p id="gerr" class="hint" style="color:var(--bad)" role="alert"></p><button class="btn" type="submit">Recevoir mon code QR</button></form></section>' + rest(!hex);
+      if (!hex) bindHero();
+      document.getElementById("gname").value = pre.nom || "";
+      document.getElementById("gtel").value = pre.tel ? "+" + pre.tel : "";
+      var gp = document.getElementById("gpar"); if (gp) gp.value = pre.parrain && pre.parrain !== "Sans parrain" ? pre.parrain : "";
+      String(pre.jours || "").split("").forEach(function (c) { var b = document.getElementById("gj" + c); if (b) b.checked = true; });
+      document.getElementById("gf").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var nom = clean(document.getElementById("gname").value), tel = normPhone(document.getElementById("gtel").value), jours = "", err = document.getElementById("gerr");
+        CONFIG.jours.forEach(function (j, i) { if (document.getElementById("gj" + (i + 1)).checked) jours += (i + 1); });
+        if (!nom) { err.textContent = "Écris ton nom."; return; }
+        if (!/^\d{8,15}$/.test(tel)) { err.textContent = "Ce numéro n'est pas valide. Exemple : 0812345678"; return; }
+        if (!jours) { err.textContent = "Choisis au moins une soirée."; return; }
+        if (!parrain && !(gp && clean(gp.value))) { err.textContent = "Écris le nom de la personne qui t'a invité."; return; }
+        var par = parrain || (gp ? clean(gp.value) : "") || "Sans parrain";
+        var g = { nom: nom, tel: tel, jours: jours, parrain: par };
+        LS.set(key, g); paintCard(g); window.scrollTo(0, 0);
+      });
+    }
+
+    function paintCard(g) {
+      var par = parrain || g.parrain || "Sans parrain";
+      var qrLink = linkFor("c", enc([par, g.nom, g.tel, g.jours].join("|")));
+      var regMsg = "Inscription Noël : " + g.nom + ", tél. " + phoneShow(g.tel) + ", soirées : " + daysText(g.jours) + ", parrain : " + par + (parrainTel ? ", tél. parrain : " + phoneShow(parrainTel) : "");
+      var orgsec = CONFIG.whatsappOrga ? '<div class="reward narrow" style="margin-top:18px"><p class="eyebrow">Organisation</p><h3>Prévenir l\'organisation</h3><p class="muted" style="margin:6px 0 14px">Envoie ton inscription à l\'équipe de l\'activité.</p><a class="btn big" target="_blank" rel="noopener" href="https://wa.me/' + esc(String(CONFIG.whatsappOrga).replace(/\D/g, "")) + "?text=" + encodeURIComponent(regMsg) + '">Envoyer mon inscription</a></div>' : "";
+      var wsec = par === "Sans parrain" ? "" : '<div class="panel narrow wsec" style="margin-top:18px"><p class="eyebrow">WhatsApp</p><h3>' + esc(par) + '</h3>' +
+        (parrainTel
+          ? '<p class="muted" style="margin:6px 0 14px">Ton parrain : ' + esc(phoneShow(parrainTel)) + '</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + parrainTel + '?text=' + encodeURIComponent("Bonjour " + par + ", je viens de m'inscrire pour le Noël de " + CONFIG.eglise.nom + ".") + '">Écrire à ' + esc(par) + "</a>"
+          : '<p class="muted" style="margin:6px 0 0">Le numéro de ton parrain n\'est pas encore disponible.</p>') + "</div>";
+      var wa = CONFIG.whatsappOrga ? '<a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/' + esc(String(CONFIG.whatsappOrga).replace(/\D/g, "")) + "?text=" + encodeURIComponent(regMsg) + '">Prévenir l\'organisation</a>' : "";
+      app.innerHTML = guestHead() + '<section class="center" style="margin-top:26px"><p class="eyebrow">Inscription enregistrée</p><h1 style="font-size:clamp(2rem,6vw,3rem);margin-top:8px">Ton code QR est prêt</h1></section>' +
+        '<div class="flip" id="flip"><div class="flipin">' +
+        '<div class="face front"><span class="eyebrow">Tu es invité(e)</span><div class="nm">' + esc(g.nom) + '</div>' + (par === "Sans parrain" ? "" : '<p class="by">Invitation de <b>' + esc(par) + "</b></p>") +
+        '<p style="margin-top:18px;font:700 1.1rem var(--f-display)">' + esc(daysText(g.jours)) + '</p><p class="muted">' + esc(CONFIG.titre) + " · " + esc(CONFIG.jours[0].heure) + '</p>' +
+        '<div class="where"><b>' + esc(CONFIG.eglise.nom) + "</b><br>" + esc(CONFIG.eglise.adresse) + "</div></div>" +
+        '<div class="face back"><span class="eyebrow">Ton code d\'entrée</span><div class="qr" id="qr"></div><p class="small">Présente ce code à l\'accueil. Il est valable les trois soirées.</p><p class="small" style="margin-top:8px"><b>' + esc(g.nom) + "</b> · " + esc(phoneShow(g.tel)) + "</p></div>" +
+        '</div></div><div class="flipbtns"><button class="btn" id="flipbtn" type="button">Voir mon code QR</button><button class="btn ghost" id="edit" type="button">Modifier mes infos</button></div>' +
+        orgsec + wsec + '<p class="hint center">Fais une capture d\'écran du code QR pour le garder. Sur ce téléphone, ce lien te le montrera toujours.</p>' +
+        '<div class="linkbox narrow"><label for="clink" style="margin:0">Lien de ton code (à montrer à l\'accueil si le QR ne se lit pas)</label><div class="row"><input id="clink" readonly value="' + esc(qrLink) + '"><button class="btn ghost sm" type="button" data-copy="' + esc(qrLink) + '">Copier</button></div></div>' + rest(false);
+      drawQR(document.getElementById("qr"), qrLink);
+      bindCopy(app);
+      var flip = document.getElementById("flip"), fb = document.getElementById("flipbtn");
+      function toggle() { flip.classList.toggle("on"); fb.textContent = flip.classList.contains("on") ? "Retourner la carte" : "Voir mon code QR"; }
+      fb.addEventListener("click", toggle); flip.addEventListener("click", toggle);
+      document.getElementById("edit").addEventListener("click", function () { paintForm(g); window.scrollTo(0, 0); });
+    }
+
+    var saved = LS.get(key, null);
+    if (saved && saved.nom && saved.tel && saved.jours) paintCard(saved); else paintForm();
+  }
+
+  /* ---------- vue : validation à l'accueil ---------- */
+  function getLocalLog() { return LS.get("noel.checkins", {}); }
+  function viewCheckin(hex) {
+    var p = parsePayload(hex);
+    if (!p) { app.innerHTML = invalid(); return; }
+    var today = todayIso(), inEvent = CONFIG.jours.some(function (j) { return j.date === today; });
+    app.innerHTML = head() + '<section class="panel narrow center" style="margin-top:26px"><p class="eyebrow">Accueil · validation</p><h1 style="font-size:clamp(2.2rem,8vw,3.4rem);margin:10px 0;overflow-wrap:anywhere">' + esc(p.invite) + "</h1>" +
+      '<p class="sub">' + esc(phoneShow(p.tel)) + '</p><p class="sub">Invité(e) de <b>' + esc(p.parrain) + '</b></p><p class="muted" style="margin:6px 0 22px">Annoncé(e) pour : ' + esc(daysText(p.jours)) + (inEvent ? "" : " · aujourd'hui, ce n'est pas un jour de Noël") + "</p>" +
+      '<button class="btn big" id="ok" type="button">Valider l\'entrée</button><div id="res" role="status" aria-live="polite"></div>' +
+      '<p class="hint"><a href="#accueil">Journal de cet appareil</a></p></section>';
+    var res = document.getElementById("res"), btn = document.getElementById("ok");
+    function show(cls, title, sub) { res.className = "res " + cls; res.innerHTML = esc(title) + (sub ? "<small>" + esc(sub) + "</small>" : ""); }
+    function dupText(r) { return "Déjà enregistré le " + dateShort(r.jour) + " à " + timeText(r.ts) + "."; }
+    function local(rec) {
+      var log = getLocalLog();
+      if (log[p.id]) {
+        var old = log[p.id], changed = old.invite !== p.invite || old.parrain !== p.parrain;
+        if (changed) { old.invite = p.invite; old.parrain = p.parrain; LS.set("noel.checkins", log); }
+        show("dup", "Déjà validé", dupText(old) + (changed ? " Nom mis à jour : " + p.invite + "." : ""));
+        return;
+      }
+      log[p.id] = rec; LS.set("noel.checkins", log);
+      show("ok", "Entrée validée pour " + p.parrain, "Enregistré sur cet appareil. Pensez à envoyer le journal à l'administrateur (lien « Journal de cet appareil »).");
+    }
+    btn.addEventListener("click", function () {
+      btn.disabled = true;
+      var rec = { parrain: p.parrain, invite: p.invite, tel: p.tel, prevu: p.jours, jour: today, ts: Date.now() };
+      capsReady.then(function () {
+        if (!caps.db) { local(rec); return; }
+        var ref = caps.db.collection("checkins").doc(p.id);
+        return ref.get().then(function (snap) {
+          if (snap.exists) {
+            var od = snap.data() || {};
+            if (od.invite !== p.invite || od.parrain !== p.parrain) {
+              return ref.update({ invite: p.invite, parrain: p.parrain }).then(function () {
+                show("dup", "Déjà validé", dupText(od) + " Nom mis à jour : " + p.invite + ".");
+              });
+            }
+            show("dup", "Déjà validé", dupText(od)); return;
+          }
+          return ref.set(rec).then(function () { show("ok", "Entrée validée pour " + p.parrain, "Enregistré pour tous les appareils connectés."); });
+        }).catch(function () { local(rec); });
+      }).then(function () { btn.disabled = false; });
+    });
+  }
+
+  /* ---------- vue : journal d'un appareil d'accueil ---------- */
+  function viewJournal() {
+    var log = getLocalLog(), rows = Object.keys(log).map(function (k) { var r = log[k]; r.id = k; return r; }).sort(function (a, b) { return b.ts - a.ts; });
+    app.innerHTML = head() + '<section class="panel narrow" style="margin-top:26px"><p class="eyebrow">Accueil</p><h1 style="font-size:clamp(2rem,6vw,3rem)">Journal de cet appareil</h1>' +
+      '<p class="sub">' + rows.length + " invité(s) validé(s) sur ce téléphone.</p>" +
+      '<div class="row" style="margin-top:16px"><button class="btn" id="cj" type="button">Copier le journal</button></div>' +
+      '<p class="hint">Envoyez le texte copié à l\'administrateur (WhatsApp, par exemple). Il le colle dans son espace pour fusionner tous les téléphones.</p>' +
+      '<ul class="invs">' + (rows.length ? rows.map(function (r) { return '<li class="inv"><div><b>' + esc(r.invite) + "</b><small>" + esc(r.tel ? phoneShow(r.tel) + " · " : "") + "invité(e) de " + esc(r.parrain) + " · " + esc(dateShort(r.jour)) + " " + esc(timeText(r.ts)) + "</small></div></li>"; }).join("") : '<li class="empty">Rien pour le moment.</li>') + "</ul></section>";
+    document.getElementById("cj").addEventListener("click", function (e) { copyText(JSON.stringify(log), e.target); });
+  }
+
+  /* ---------- vue : administrateur ---------- */
+  var unsub = null, unsubP = null, unsubI = null, dbParrains = [], dbInscrits = [];
+  // Lit les messages « Inscription Noël » copiés depuis WhatsApp
+  function parseInscriptions(text) {
+    var out = [], re = /Inscription Noël\s*:\s*(.+?),\s*tél\.\s*(.+?),\s*soirées\s*:\s*(.+?),\s*parrain\s*:\s*(.+)/g, m;
+    while ((m = re.exec(String(text))) !== null) {
+      var tel = m[2].replace(/\D/g, "");
+      if (/^\d{8,15}$/.test(tel)) out.push({ nom: m[1].trim().slice(0, 40), tel: tel, soirees: m[3].trim().slice(0, 60), parrain: m[4].trim().slice(0, 40) });
+    }
+    return out;
+  }
+  function viewAdmin() {
+    app.innerHTML = head() + '<section class="panel narrow center"><p class="muted">Chargement…</p></section>';
+    capsReady.then(renderAdmin);
+  }
+  function twoLinks() {
+    var g = siteBase(), pl = siteBase() + "#parrains";
+    var mg = "Tu es invité(e) au Noël de " + CONFIG.eglise.nom + " les " + CONFIG.datesTexte + ". Inscris-toi ici pour recevoir ton code QR d'entrée : " + g;
+    var mp = "Bonjour, voici le lien pour devenir parrain au Noël de " + CONFIG.eglise.nom + ". Tu y reçois ton lien à envoyer à tes invités : " + pl;
+    function one(id, titre, aide, lien, msg) {
+      return '<label for="' + id + '" style="margin-top:14px">' + titre + '</label><div class="row"><input id="' + id + '" readonly value="' + esc(lien) + '"><button class="btn ghost sm" type="button" data-copy="' + esc(lien) + '">Copier</button><a class="btn sm" target="_blank" rel="noopener" href="' + esc(waLink(msg)) + '">WhatsApp</a></div><p class="hint">' + aide + "</p>";
+    }
+    return '<div class="sec"><h2 style="font-size:1.3rem">Vos deux liens</h2>' +
+      one("lk-inv", "Lien pour les invités", "À diffuser partout. Les invités y voient l'inscription, leur code QR, le programme, le plan et l'organisation. Rien sur les parrains ni sur l'administration.", g, mg) +
+      one("lk-par", "Lien pour les parrains", "À envoyer seulement aux dirigeants. Ils y obtiennent leur lien d'invitation et voient la note et le classement.", pl, mp) + '<p class="hint">Code d\'accès des parrains : <b>' + esc(CONFIG.codeParrains) + "</b>. Donnez-le avec le lien aux dirigeants.</p></div>";
+  }
+  function csvCell(v) { v = String(v); return /[",\n;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  function scanHtml() {
+    return '<div class="reward" style="margin-top:22px"><p class="eyebrow">Accueil</p><h2>Scanner un invité</h2>' +
+      '<p class="hint" style="margin:0 0 14px">Appuyez sur le bouton : la caméra s\'ouvre. Photographiez le QR, il est lu automatiquement.</p>' +
+      '<button class="btn big" id="camb" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="margin-right:8px"><path d="M3 7h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="4"/></svg>Scanner avec la caméra</button>' +
+      '<input type="file" id="camf" accept="image/*" capture="environment" hidden>' +
+      '<details style="margin-top:14px"><summary class="hint" style="cursor:pointer">QR illisible ? Collez le lien à la place</summary>' +
+      '<form id="scf" autocomplete="off" style="margin-top:10px"><div class="row"><input id="scin" placeholder="Lien du code QR" aria-label="Lien du code QR"><button class="btn" type="submit" style="margin:0">Valider</button></div></form></details>' +
+      '<p id="scerr" class="hint" style="color:var(--bad)" role="alert"></p></div>';
+  }
+  function renderAdmin() {
+    app.innerHTML = head() + '<section class="panel" style="margin-top:22px"><p class="eyebrow">Administrateur</p><h1 style="font-size:clamp(2rem,6vw,3rem)">Tableau de bord</h1>' + scanHtml() +
+      twoLinks() + '<div class="sec"><h2 style="font-size:1.3rem">Classement des parrains</h2><div class="tiles" id="tiles"></div><ul class="rks" id="rank"></ul>' +
+      '<div class="row" style="margin-top:14px"><button class="btn ghost sm" id="csv" type="button">Exporter en CSV</button><button class="btn ghost sm" id="cprk" type="button">Copier le classement</button></div><p class="hint" id="srcnote"></p></div>' +
+      '<div class="sec"><h2 style="font-size:1.3rem">Invités arrivés</h2><ul class="invs" id="glist"></ul></div>' +
+      '<div class="sec"><h2 style="font-size:1.3rem">Créer une invitation</h2><p class="hint" style="margin:0 0 10px">Saisissez les infos reçues du parrain. Le QR code généré s’envoie ensuite à l’invité par WhatsApp.</p><form id="ivf" autocomplete="off"><div class="row"><input id="ivname" maxlength="28" placeholder="Nom de l’invité" aria-label="Nom de l’invité"><input id="ivtel" inputmode="tel" placeholder="Numéro WhatsApp" aria-label="Numéro WhatsApp"></div><div class="row" style="margin-top:8px"><input id="ivpar" list="ivparl" maxlength="28" placeholder="Nom du parrain" aria-label="Nom du parrain"><datalist id="ivparl"></datalist></div>' +
+      '<div style="margin-top:10px">' + CONFIG.jours.map(function (j, i) { return '<label class="check" for="ivj' + (i + 1) + '"><input type="checkbox" id="ivj' + (i + 1) + '" value="' + (i + 1) + '"><span>' + esc(dayText(j.date)) + ' · ' + esc(j.heure) + '</span></label>'; }).join('') + '</div>' +
+      '<div class="row" style="margin-top:10px"><button class="btn" type="submit">Créer le QR code</button></div><p id="iverr" class="hint" style="color:#b00020"></p><div id="ivout" style="margin-top:14px"></div></form></div>' +
+      '<div class="sec"><h2 style="font-size:1.3rem">Importer les inscriptions WhatsApp</h2><p class="hint" style="margin:0 0 10px">Copiez les messages « Inscription Noël » reçus sur le numéro de l\'organisation, puis collez-les ici. Un même numéro n\'est compté qu\'une fois.</p><textarea id="impw" placeholder="Collez ici les messages"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="impwbtn" type="button" style="margin:0">Enregistrer les inscriptions</button></div><p id="impwnote" class="hint" role="status"></p></div>' +
+      '<div class="sec"><h2 style="font-size:1.3rem">Inscriptions importées</h2><p class="hint" style="margin:0 0 10px">Appuyez deux fois sur « Supprimer » pour retirer une inscription.</p><ul class="invs" id="ilist"></ul></div>' +
+      '<div class="sec"><h2 style="font-size:1.3rem">Parrains inscrits</h2><p class="hint" style="margin:0 0 10px">Appuyez deux fois sur « Supprimer » pour confirmer.</p><ul class="invs" id="dlpar"></ul></div>' +
+      '<div class="sec"><h2 style="font-size:1.3rem">Créer un lien de parrain</h2><form id="pf" autocomplete="off"><div class="row"><input id="pname" maxlength="28" placeholder="Nom du parrain" aria-label="Nom du parrain" required><input id="ptel" type="tel" placeholder="Téléphone WhatsApp" aria-label="Téléphone du parrain"><button class="btn" type="submit" style="margin:0">Créer le lien</button></div></form><ul class="invs" id="plist"></ul></div>' +
+      '<div class="sec"><h2 style="font-size:1.3rem">Fusionner les journaux des téléphones</h2><label for="imp" style="margin-top:0">Collez ici un journal copié depuis un téléphone d\'accueil</label><textarea id="imp" placeholder="{...}"></textarea><button class="btn ghost" id="impbtn" type="button">Fusionner</button><p class="hint" id="impnote"></p></div>' +
+      '<div class="sec"><h2 style="font-size:1.3rem">Adresse du site</h2><label for="site" style="margin-top:0">Lien public du site (utilisé pour les codes QR)</label><div class="row"><input id="site" value="' + esc(siteBase()) + '"><button class="btn ghost sm" id="savesite" type="button">Enregistrer</button></div>' +
+      '<p class="hint">Collez ici le lien que vous partagez avec le public, sans « # ». ' + (CONFIG.siteUrl ? "Le lien est déjà fixé dans la zone modifiable du site." : "") + "</p></div></section>";
+
+    document.getElementById("scf").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = document.getElementById("scin").value.trim();
+      var m = v.match(/#(c-[0-9a-f]+)/) || v.match(/^(c-[0-9a-f]+)$/);
+      if (!m) { document.getElementById("scerr").textContent = "Ce lien n'est pas un code d'invité."; return; }
+      location.hash = m[1];
+    });
+
+    function armed(btn, act) {
+      if (btn.getAttribute("data-armed") === "1") { act(); return; }
+      btn.setAttribute("data-armed", "1"); btn.textContent = "Confirmer";
+      setTimeout(function () { btn.setAttribute("data-armed", "0"); btn.textContent = "Supprimer"; }, 3000);
+    }
+    function delCheckin(id) {
+      if (caps.db) caps.db.collection("checkins").doc(id).delete().catch(function () {});
+      var log = getLocalLog(); delete log[id]; LS.set("noel.checkins", log);
+      dbRows = dbRows.filter(function (r) { return r.id !== id; });
+      paint();
+    }
+    function delIns(id) {
+      if (caps.db) caps.db.collection("inscrits").doc(id).delete().catch(function () {});
+      dbInscrits = dbInscrits.filter(function (r) { return r.id !== id; });
+      paint();
+    }
+    function delParrain(key) {
+      dbParrains.forEach(function (p) {
+        if (p.nom.trim().toLowerCase() === key && caps.db) caps.db.collection("parrains").doc(p.id).delete().catch(function () {});
+      });
+      dbParrains = dbParrains.filter(function (p) { return p.nom.trim().toLowerCase() !== key; });
+      LS.set("noel.parrains", LS.get("noel.parrains", []).filter(function (x) { return String(x.nom || "").trim().toLowerCase() !== key; }));
+      paint();
+    }
+    document.getElementById("glist").addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-del-ck]") : null; if (!b) return;
+      armed(b, function () { delCheckin(b.getAttribute("data-del-ck")); });
+    });
+    document.getElementById("ivf").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var err = document.getElementById("iverr"), out = document.getElementById("ivout");
+      var nom = clean(document.getElementById("ivname").value), tel = normPhone(document.getElementById("ivtel").value), par = clean(document.getElementById("ivpar").value), jours = "";
+      CONFIG.jours.forEach(function (j, i) { var b = document.getElementById("ivj" + (i + 1)); if (b && b.checked) jours += (i + 1); });
+      err.textContent = "";
+      if (!nom) { err.textContent = "Indique le nom de l’invité."; return; }
+      if (!/^\d{8,15}$/.test(tel)) { err.textContent = "Numéro WhatsApp invalide (ex. 243812345678)."; return; }
+      if (!par) { err.textContent = "Indique le nom du parrain."; return; }
+      if (!jours) { err.textContent = "Choisis au moins une soirée."; return; }
+      var url = linkFor("c", enc([par, nom, tel, jours].join("|")));
+      out.innerHTML = '<p style="margin:0 0 8px"><b>' + esc(nom) + '</b> · parrain : ' + esc(par) + ' · ' + esc(daysText(jours)) + '</p><div id="ivqr" style="display:inline-block;background:#fff;padding:10px;border-radius:12px"></div><p class="hint" style="margin:10px 0 0">Faites une capture d’écran de ce QR et envoyez-la à l’invité sur WhatsApp. À l’entrée, vous le scannez avec le bouton « Scanner avec la caméra ».</p>';
+      drawQR(document.getElementById("ivqr"), url);
+      if (caps.db) caps.db.collection("inscrits").doc(tel).set({ nom: nom, tel: tel, parrain: par, soirees: daysText(jours), ts: Date.now() }).catch(function () {});
+      document.getElementById("ivname").value = ""; document.getElementById("ivtel").value = "";
+      CONFIG.jours.forEach(function (j, i) { var b = document.getElementById("ivj" + (i + 1)); if (b) b.checked = false; });
+    });
+    document.getElementById("ilist").addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-del-ins]") : null; if (!b) return;
+      armed(b, function () { delIns(b.getAttribute("data-del-ins")); });
+    });
+    document.getElementById("dlpar").addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-del-par]") : null; if (!b) return;
+      armed(b, function () { delParrain(b.getAttribute("data-del-par")); });
+    });
+    document.getElementById("camb").addEventListener("click", function () { document.getElementById("camf").click(); });
+    document.getElementById("camf").addEventListener("change", function (e) {
+      var inp = e.target, f = inp.files && inp.files[0], err = document.getElementById("scerr");
+      inp.value = "";
+      if (!f) return;
+      if (typeof jsQR === "undefined") { err.textContent = "Lecteur QR non chargé. Collez le lien à la place."; return; }
+      var img = new Image();
+      img.onload = function () {
+        var sc = Math.min(1, 1400 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+        c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+        var x = c.getContext("2d"); x.drawImage(img, 0, 0, c.width, c.height);
+        var d = x.getImageData(0, 0, c.width, c.height);
+        var q = jsQR(d.data, c.width, c.height, { inversionAttempts: "attemptBoth" });
+        URL.revokeObjectURL(img.src);
+        var m = q && q.data && String(q.data).match(/#(c-[0-9a-f]+)/);
+        if (!m) { err.textContent = "Je ne lis pas de code d'invité sur cette photo. Recadrez le QR et recommencez, ou collez le lien."; return; }
+        location.hash = m[1];
+      };
+      img.onerror = function () { err.textContent = "Photo illisible. Réessayez."; };
+      img.src = URL.createObjectURL(f);
+    });
+
+    app.insertAdjacentHTML("beforeend", '<section class="panel narrow" style="margin-top:26px"><h2 style="font-size:1.3rem">Effacer les données de test</h2><p class="hint" style="margin:0 0 12px">Efface sur cet appareil les inscrits, les parrains créés et les scans en attente. Les données en ligne ne sont pas touchées ici.</p><button class="btn ghost" id="rst" type="button">Effacer ici</button><p id="rstn" class="hint" role="status"></p></section>');
+    var rstArmed = false;
+    document.getElementById("rst").addEventListener("click", function (e) {
+      if (!rstArmed) { rstArmed = true; e.target.textContent = "Confirmer l'effacement"; document.getElementById("rstn").textContent = "Appuyez encore une fois pour effacer."; return; }
+      try {
+        Object.keys(localStorage).forEach(function (k) {
+          if (k === "noel.checkins" || k === "noel.parrains" || k === "noel.moi" || k.indexOf("noel.guest.") === 0) localStorage.removeItem(k);
+        });
+      } catch (err) {}
+      render();
+    });
+
+    /* classement */
+    var dbRows = [];
+    function allRows() {
+      var m = {}, local = getLocalLog();
+      Object.keys(local).forEach(function (k) { var r = local[k]; m[k] = { id: k, parrain: r.parrain, invite: r.invite, tel: r.tel || "", prevu: r.prevu || "", jour: r.jour, ts: r.ts }; });
+      dbRows.forEach(function (r) { m[r.id] = r; });
+      return Object.keys(m).map(function (k) { return m[k]; });
+    }
+    function paint() {
+      var rows = allRows(), by = {};
+      dbInscrits.forEach(function (r) {
+        var k = String(r.parrain || "").trim().toLowerCase(); if (!k) return;
+        by[k] = by[k] || { nom: r.parrain, n: 0, inv: [] };
+        by[k].ins = (by[k].ins || 0) + 1;
+      });
+      dbParrains.concat(LS.get("noel.parrains", [])).forEach(function (p) {
+        var k = String(p.nom || "").trim().toLowerCase();
+        if (k) by[k] = by[k] || { nom: p.nom, n: 0, inv: [] };
+      });
+      rows.forEach(function (r) { var k = r.parrain.trim().toLowerCase(); (by[k] = by[k] || { nom: r.parrain, n: 0, inv: [] }).n++; by[k].inv.push(r.invite); });
+      var rk = Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return b.n - a.n || a.nom.localeCompare(b.nom); });
+      var max = Math.max.apply(null, [1].concat(rk.map(function (x) { return x.n; })));
+      var perDay = CONFIG.jours.map(function (j) { return rows.filter(function (r) { return r.jour === j.date; }).length; });
+      document.getElementById("tiles").innerHTML = '<div class="tile"><b>' + rows.length + "</b><span>invités venus</span></div>" +
+        CONFIG.jours.map(function (j, i) { var d = dayParts(j.date); return '<div class="tile"><b>' + perDay[i] + "</b><span>scans le " + esc(d.n + " " + d.m) + "</span></div>"; }).join("");
+      document.getElementById("rank").innerHTML = rk.length ? rk.map(function (x, i) {
+        return '<li class="rk' + (i === 0 ? " top" : "") + '"><span class="pos">' + (i + 1) + '</span><div class="rkmain"><b>' + esc(x.nom) + '</b><span class="bar"><i style="width:' + Math.round(x.n / max * 100) + '%"></i></span><small>' + x.n + ' présent(s) sur ' + (x.ins || 0) + ' inscrit(s)' + (x.inv.length ? ' · ' + esc(x.inv.join(", ")) : '') + '</small></div><span class="num">' + x.n + "</span></li>";
+      }).join("") : '<li class="empty">Aucun invité scanné pour le moment.</li>';
+      document.getElementById("srcnote").textContent = caps.db ? "Les scans des appareils connectés arrivent en direct, et ceux des journaux fusionnés s'y ajoutent." : "Cette page compte les scans faits sur cet appareil et les journaux que vous fusionnez ci-dessous.";
+      document.getElementById("glist").innerHTML = rows.length ? rows.slice().sort(function (a, b) { return b.ts - a.ts; }).map(function (r) {
+        return '<li class="inv"><div><b>' + esc(r.invite) + "</b><small>" + esc(r.tel ? phoneShow(r.tel) + " · " : "") + "parrain : " + esc(r.parrain) + " · annoncé : " + esc(daysText(r.prevu)) + " · venu le " + esc(r.jour ? dateShort(r.jour) : "?") + " à " + esc(timeText(r.ts)) + '</small></div><button class="btn ghost sm" type="button" data-del-ck="' + esc(r.id) + '">Supprimer</button></li>';
+      }).join("") : '<li class="empty">Personne n\'a encore été scanné.</li>';
+      paint.rows = rows; paint.rk = rk;
+      var pmap = {};
+      dbParrains.forEach(function (p) { var k = p.nom.trim().toLowerCase(); (pmap[k] = pmap[k] || { nom: p.nom, ids: [] }).ids.push(p.id); });
+      LS.get("noel.parrains", []).forEach(function (p) { var k = String(p.nom || "").trim().toLowerCase(); if (k) (pmap[k] = pmap[k] || { nom: p.nom, ids: [] }); });
+      var ilistEl = document.getElementById("ilist");
+      if (ilistEl) ilistEl.innerHTML = dbInscrits.length ? dbInscrits.slice().sort(function (a, b) { return a.parrain.localeCompare(b.parrain) || a.nom.localeCompare(b.nom); }).map(function (r) {
+        return '<li class="inv"><div><b>' + esc(r.nom || "Sans nom") + '</b><small>' + esc(r.tel ? phoneShow(r.tel) + " · " : "") + "parrain : " + esc(r.parrain) + '</small></div><button class="btn ghost sm" type="button" data-del-ins="' + esc(r.id) + '">Supprimer</button></li>';
+      }).join("") : '<li class="empty">Aucune inscription importée.</li>';
+      var ivdl = document.getElementById("ivparl");
+      if (ivdl) { var seenN = {}; dbParrains.concat(LS.get("noel.parrains", [])).forEach(function (p) { if (p.nom) seenN[p.nom] = 1; }); ivdl.innerHTML = Object.keys(seenN).map(function (n) { return '<option value="' + esc(n) + '">'; }).join(""); }
+      var plistEl = document.getElementById("dlpar");
+      if (plistEl) plistEl.innerHTML = Object.keys(pmap).length ? Object.keys(pmap).map(function (k) {
+        return '<li class="inv"><div><b>' + esc(pmap[k].nom) + '</b><small>' + pmap[k].ids.length + ' inscription(s) en ligne</small></div><button class="btn ghost sm" type="button" data-del-par="' + esc(k) + '">Supprimer</button></li>';
+      }).join("") : '<li class="empty">Aucun parrain pour le moment.</li>';
+    }
+    paint();
+    if (caps.db) {
+      unsub = caps.db.collection("checkins").onSnapshot(function (snap) {
+        dbRows = snap.docs.map(function (d) { var x = d.data() || {}; return { id: d.id, parrain: String(x.parrain || ""), invite: String(x.invite || ""), tel: String(x.tel || ""), prevu: String(x.prevu || ""), jour: String(x.jour || ""), ts: Number(x.ts) || 0 }; }).filter(function (r) { return r.parrain; });
+        paint();
+      }, function () {});
+    }
+    if (caps.db) {
+      unsubP = caps.db.collection("parrains").onSnapshot(function (snap) {
+        dbParrains = snap.docs.map(function (d) { var x = d.data() || {}; return { id: d.id, nom: String(x.nom || ""), tel: String(x.tel || "") }; }).filter(function (p) { return p.nom; });
+        paint();
+      }, function () {});
+    }
+    if (caps.db) {
+      unsubI = caps.db.collection("inscrits").onSnapshot(function (snap) {
+        dbInscrits = snap.docs.map(function (d) { var x = d.data() || {}; return { id: d.id, nom: String(x.nom || ""), tel: String(x.tel || ""), parrain: String(x.parrain || "") }; }).filter(function (r) { return r.parrain; });
+        paint();
+      }, function () {});
+    }
+    document.getElementById("impwbtn").addEventListener("click", function () {
+      var note = document.getElementById("impwnote"), list = parseInscriptions(document.getElementById("impw").value);
+      if (!list.length) { note.textContent = "Aucune inscription reconnue. Collez les messages tels qu'ils arrivent sur WhatsApp."; return; }
+      if (!caps.db) { note.textContent = "Connexion nécessaire pour enregistrer ces inscriptions."; return; }
+      Promise.all(list.map(function (r) {
+        return caps.db.collection("inscrits").doc(r.tel).set({ nom: r.nom, tel: r.tel, parrain: r.parrain, soirees: r.soirees, ts: Date.now() });
+      })).then(function () {
+        note.textContent = list.length + " inscription(s) enregistrée(s).";
+        document.getElementById("impw").value = "";
+      }).catch(function () { note.textContent = "Erreur d'enregistrement. Réessayez."; });
+    });
+    document.getElementById("csv").addEventListener("click", function (e) {
+      if (!caps.dl) { flash(e.target, "Export indisponible ici"); return; }
+      var rows = (paint.rows || []).slice().sort(function (a, b) { return a.ts - b.ts; });
+      var csv = "﻿parrain,invite,telephone,soirees annoncees,jour de venue,heure\n" + rows.map(function (r) { return [r.parrain, r.invite, r.tel ? "+" + r.tel : "", daysText(r.prevu), r.jour, timeText(r.ts)].map(csvCell).join(","); }).join("\n");
+      caps.dl.save({ filename: "presences-noel.csv", data: csv }).catch(function () {});
+    });
+
+    document.getElementById("cprk").addEventListener("click", function (e) {
+      var rk = paint.rk || [];
+      var txt = "Classement des parrains · " + CONFIG.titre + "\n" + (rk.length ? rk.map(function (x, i) { return (i + 1) + ". " + x.nom + " : " + x.n + " invité" + (x.n > 1 ? "s" : ""); }).join("\n") : "Aucun invité scanné pour le moment.");
+      copyText(txt, e.target);
+    });
+
+    /* liens de parrains */
+    var plist = document.getElementById("plist");
+    function paintP() {
+      var items = LS.get("noel.parrains", []);
+      plist.innerHTML = items.length ? items.slice().reverse().map(function (it) {
+        var lien = linkFor("p", encParrain(it.nom, it.tel));
+        var msg = "Bonjour " + it.nom + ", voici ton lien de parrain pour le Noël de " + CONFIG.eglise.nom + ". Il te permet de créer les invitations de tes proches : " + lien;
+        return '<li class="inv"><div><b>' + esc(it.nom) + '</b><small style="overflow-wrap:anywhere">' + esc(lien) + '</small></div><div class="acts"><button class="btn sm ghost" type="button" data-copy="' + esc(lien) + '">Copier</button><a class="btn sm" target="_blank" rel="noopener" href="' + esc(waLink(msg)) + '">WhatsApp</a></div></li>';
+      }).join("") : '<li class="empty">Aucun lien créé pour le moment.</li>';
+      bindCopy(plist);
+    }
+    paintP();
+    document.getElementById("pf").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var n = clean(document.getElementById("pname").value);
+      if (!n) return;
+      var items = LS.get("noel.parrains", []);
+      var tel0 = normPhone(document.getElementById("ptel").value); tel0 = /^\d{8,15}$/.test(tel0) ? tel0 : "";
+      if (!items.some(function (x) { return x.nom.toLowerCase() === n.toLowerCase(); })) { items.push({ nom: n, tel: tel0, ts: Date.now() }); LS.set("noel.parrains", items); }
+      if (caps.db) caps.db.collection("parrains").doc(tel0 || ("n" + Date.now())).set({ nom: n, tel: tel0, ts: Date.now() }).catch(function () {});
+      document.getElementById("pname").value = ""; document.getElementById("ptel").value = ""; paintP();
+    });
+
+    /* fusion de journaux */
+    document.getElementById("impbtn").addEventListener("click", function () {
+      var note = document.getElementById("impnote");
+      try {
+        var inc = JSON.parse(document.getElementById("imp").value), log = getLocalLog(), add = 0;
+        Object.keys(inc).forEach(function (k) {
+          var r = inc[k];
+          if (/^\d{8,15}$/.test(k) && r && typeof r.parrain === "string" && typeof r.invite === "string" && !log[k]) { log[k] = { parrain: clean(r.parrain), invite: clean(r.invite), tel: k, prevu: String(r.prevu || "").replace(/[^1-9]/g, ""), jour: String(r.jour || ""), ts: Number(r.ts) || 0 }; add++; }
+        });
+        LS.set("noel.checkins", log); note.textContent = add + " invité(s) ajouté(s)."; document.getElementById("imp").value = ""; paint();
+      } catch (err) { note.textContent = "Ce texte n'est pas un journal valide."; }
+    });
+    document.getElementById("savesite").addEventListener("click", function (e) {
+      var v = document.getElementById("site").value.trim().split("#")[0];
+      LS.set("noel.site", v); render();
+    });
+  }
+
+  /* ---------- routage ---------- */
+  function parseHash() {
+    var h = location.hash.replace(/^#/, ""), m = h.match(/^([pic])-([0-9a-f]+)$/);
+    if (m) return { k: m[1], h: m[2] };
+    if (h === "accueil") return { k: "accueil" };
+    return { k: "home" };
+  }
+  function render() {
+    if (unsub) { try { unsub(); } catch (e) {} unsub = null; }
+    if (unsubP) { try { unsubP(); } catch (e) {} unsubP = null; }
+    if (unsubI) { try { unsubI(); } catch (e) {} unsubI = null; }
+    var r = parseHash();
+    if (r.k === "p") viewParrain(r.h);
+    else if (r.k === "i") viewGuest(r.h);
+    else if (r.k === "c") gate("adm", CONFIG.codeAdmin, function () { viewCheckin(r.h); });
+    else if (r.k === "admin") gate("adm", CONFIG.codeAdmin, viewAdmin);
+    else if (r.k === "accueil") viewJournal();
+    else if (r.k === "parrains") gate("par", CONFIG.codeParrains, viewParrains);
+    else viewHome();
+    startCountdown();
+    var ig = document.getElementById("intro-go");
+    if (ig) lockScroll();
+    if (ig) ig.addEventListener("click", function () {
+      unlockScroll();
+      try { sessionStorage.setItem("noel.intro", "1"); } catch (e) {}
+      var r = ig.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      for (var i = 0; i < 26; i++) {
+        var sp = document.createElement("i"); sp.className = "spk";
+        var ang = Math.random() * 6.283, dist = 90 + Math.random() * 150;
+        sp.style.left = cx + "px"; sp.style.top = cy + "px";
+        sp.style.setProperty("--x", (Math.cos(ang) * dist).toFixed(0) + "px");
+        sp.style.setProperty("--y", (Math.sin(ang) * dist - 30).toFixed(0) + "px");
+        sp.style.background = i % 3 ? "#f4c95d" : "#fff2b8";
+        document.body.appendChild(sp);
+      }
+      setTimeout(function () { document.querySelectorAll(".spk").forEach(function (n) { n.remove(); }); }, 1400);
+      var el = document.getElementById("intro"); if (el) el.remove();
+      window.scrollTo(0, 0);
+    });
+    var br = document.querySelector(".brand");
+    if (br) {
+      var taps = 0, tt = null;
+      br.addEventListener("click", function (e) {
+        e.preventDefault();
+        taps++; clearTimeout(tt); tt = setTimeout(function () { taps = 0; }, 1500);
+        if (taps >= 5) { taps = 0; location.hash = "admin"; }
+      });
+    }
+  }
+  window.addEventListener("hashchange", function () { render(); window.scrollTo(0, 0); });
+  render();
+
+  /* ---------- neige ---------- */
+  (function snow() {
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var c = document.getElementById("snow"), x = c.getContext("2d"), W = 0, H = 0, dots = [];
+    function size() { var d = window.devicePixelRatio || 1; W = c.width = innerWidth * d; H = c.height = innerHeight * d; }
+    size(); window.addEventListener("resize", size);
+    for (var i = 0; i < 70; i++) dots.push({ x: Math.random(), y: Math.random(), r: Math.random() * 2.2 + .6, v: Math.random() * .35 + .12, s: Math.random() * 6 });
+    function tick(t) {
+      x.clearRect(0, 0, W, H); x.fillStyle = "rgba(255,255,255,.75)";
+      dots.forEach(function (d) {
+        d.y += d.v / 600 * 4; if (d.y > 1.02) { d.y = -0.02; d.x = Math.random(); }
+        var px = (d.x + Math.sin(t / 1800 + d.s) * .012) * W, py = d.y * H;
+        x.beginPath(); x.arc(px, py, d.r * (window.devicePixelRatio || 1), 0, 6.283); x.fill();
+      });
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+})();
+</script>
